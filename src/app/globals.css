@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090a0f;
+  --foreground: #f4f4f7;
+  
+  --color-zinc-950: #06070a;
+  --color-zinc-900: #0e1017;
+  --color-zinc-850: #161922;
+  --color-zinc-800: #1f2330;
+  --color-zinc-700: #2d3346;
+  --color-zinc-600: #434c67;
+  --color-zinc-500: #657193;
+  --color-zinc-400: #9ba4be;
+  --color-zinc-300: #d1d5e3;
+  --color-zinc-200: #eef0f6;
+  --color-zinc-100: #f7f8fa;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar Styles for premium desktop UX */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06070a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2330;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+/* Glassmorphism primitives */
+.glass-panel {
+  background: rgba(14, 16, 23, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(31, 35, 48, 0.7);
+}
+
+.glass-card {
+  background: rgba(22, 25, 34, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(31, 35, 48, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(79, 70, 229, 0.4);
+  background: rgba(22, 25, 34, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.15);
+  transform: translateY(-2px);
+}

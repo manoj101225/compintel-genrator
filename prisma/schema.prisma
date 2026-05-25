@@ -1,0 +1,31 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+model AppConfig {
+  id        String   @id @default(uuid())
+  userId    String   // Clerk user ID for authentication scoping
+  entity    String   // lowercase entity identifier (e.g. "students")
+  title     String   // Display title
+  config    Json     // Full metadata config (fields, validation, options)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, entity])
+}
+
+model RuntimeRecord {
+  id        String   @id @default(uuid())
+  userId    String   // Clerk user ID scoping
+  entity    String   // Entity association (matches AppConfig.entity)
+  data      Json     // Dynamic record fields (values stored in key-value JSON)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, entity])
+}
